@@ -2,6 +2,7 @@ import argparse
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
@@ -76,6 +77,13 @@ def get_head_commit_hash() -> str | None:
     return None
 
 
+def make_branch_name(base_branch: str) -> str:
+    safe_base = re.sub(r"[^a-zA-Z0-9._/-]", "-", base_branch).strip("-")
+    safe_base = safe_base or "main"
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    return f"auto/{safe_base}-{stamp}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Автокоммит и пуш с токеном GitHub из .env."
@@ -94,16 +102,20 @@ def main() -> int:
     origin_url = run_git_command(["remote", "get-url", "origin"])
     owner, repo = parse_github_remote(origin_url)
 
-    branch = get_current_branch()
+    status = run_git_command(["status", "--porcelain"], check=False)
+    if not status:
+        print("Изменений нет. Новый коммит и ветка не созданы.")
+        return 0
+
+    base_branch = get_current_branch()
+    new_branch = make_branch_name(base_branch)
+    run_git_command(["checkout", "-b", new_branch])
 
     run_git_command(["add", "-A"])
-    status = run_git_command(["status", "--porcelain"], check=False)
-
-    if status:
-        run_git_command(["commit", "-m", args.message])
+    run_git_command(["commit", "-m", args.message])
 
     push_url = f"https://x-access-token:{quote(token, safe='')}@github.com/{owner}/{repo}.git"
-    run_git_command(["push", push_url, f"HEAD:{branch}"])
+    run_git_command(["push", "-u", push_url, f"HEAD:{new_branch}"])
 
     commit_hash = get_head_commit_hash()
     if not commit_hash:
@@ -112,7 +124,10 @@ def main() -> int:
             "Добавьте изменения и запустите скрипт снова."
         )
     commit_url = f"https://github.com/{owner}/{repo}/commit/{commit_hash}"
+    clone_url = f"https://github.com/{owner}/{repo}.git"
     print(commit_url)
+    print(clone_url)
+    print(f"branch={new_branch}")
     return 0
 
 
