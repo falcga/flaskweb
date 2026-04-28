@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -23,6 +23,23 @@ def promotion() -> str:
         "Присоединяйся!",
     ]
     return "<br>".join(lines)
+
+
+@app.route("/image_mars")
+def image_mars() -> str:
+    return render_template("image_mars.html")
+
+
+@app.route("/promotion_image")
+def promotion_image() -> str:
+    lines = [
+        "Человечество вырастает из детства.",
+        "Человечеству мала одна планета.",
+        "Мы сделаем обитаемыми безжизненные пока планеты.",
+        "И начнем с Марса!",
+        "Присоединяйся!",
+    ]
+    return render_template("promotion_image.html", promotions=lines)
 
 
 if __name__ == "__main__":
