@@ -1,5 +1,6 @@
 from flask import Flask, render_template
-
+from flask import Flask, render_template, request
+import os
 app = Flask(__name__)
 
 
@@ -66,6 +67,17 @@ def results(nickname, level, rating):
         level=level,
         rating=rating
     )
+
+@app.route('/load_photo', methods=['GET', 'POST'])
+def load_photo():
+    photo = None
+    if request.method == 'POST':
+        file = request.files['photo']
+        if file:
+            path = os.path.join('static', 'img', file.filename)
+            file.save(path)
+            photo = file.filename
+    return render_template('load_photo.html', photo=photo)
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8080)
