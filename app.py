@@ -3,49 +3,61 @@ from flask import Flask, render_template
 app = Flask(__name__)
 
 
-@app.route("/")
-def mission_name() -> str:
-    return "Миссия Колонизация Марса"
+@app.route('/')
+def mission_name():
+    return 'Миссия Колонизация Марса'
 
 
-@app.route("/index")
-def mission_motto() -> str:
-    return "И на Марсе будут яблони цвести!"
+@app.route('/index')
+def mission_motto():
+    return 'И на Марсе будут яблони цвести!'
 
 
-@app.route("/promotion")
-def promotion() -> str:
+@app.route('/promotion')
+def promotion():
     lines = [
-        "Человечество вырастает из детства.",
-        "Человечеству мала одна планета.",
-        "Мы сделаем обитаемыми безжизненные пока планеты.",
-        "И начнем с Марса!",
-        "Присоединяйся!",
+        'Человечество вырастает из детства.',
+        'Человечеству мала одна планета.',
+        'Мы сделаем обитаемыми безжизненные пока планеты.',
+        'И начнем с Марса!',
+        'Присоединяйся!'
     ]
-    return "<br>".join(lines)
+    return '<br>'.join(lines)
 
 
-@app.route("/image_mars")
-def image_mars() -> str:
-    return render_template("image_mars.html")
+@app.route('/image_mars')
+def image_mars():
+    return render_template('image_mars.html')
 
 
-@app.route("/promotion_image")
-def promotion_image() -> str:
+@app.route('/promotion_image')
+def promotion_image():
     lines = [
-        "Человечество вырастает из детства.",
-        "Человечеству мала одна планета.",
-        "Мы сделаем обитаемыми безжизненные пока планеты.",
-        "И начнем с Марса!",
-        "Присоединяйся!",
+        'Человечество вырастает из детства.',
+        'Человечеству мала одна планета.',
+        'Мы сделаем обитаемыми безжизненные пока планеты.',
+        'И начнем с Марса!',
+        'Присоединяйся!'
     ]
-    return render_template("promotion_image.html", promotions=lines)
+    return render_template('promotion_image.html', promotions=lines)
 
 
-@app.route("/astronaut_selection")
-def astronaut_selection() -> str:
-    return render_template("astronaut_selection.html")
+@app.route('/astronaut_selection')
+def astronaut_selection():
+    return render_template('astronaut_selection.html')
 
 
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8080)
+@app.route('/choice/<planet_name>')
+def choice(planet_name):
+    reasons = [
+        'На этой планете есть вода',
+        'Есть атмосфера',
+        'Подходит температура',
+        'Есть ресурсы для жизни',
+        'Можно основать колонию'
+    ]
+    return render_template('choice.html', planet=planet_name, reasons=reasons)
+
+
+if __name__ == '__main__':
+    app.run(host='127.0.0.1', port=8080)

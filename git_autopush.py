@@ -5,6 +5,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
+from uuid import uuid4
 
 
 def run_git_command(args: list[str], check: bool = True) -> str:
@@ -57,19 +58,6 @@ def parse_github_remote(url: str) -> tuple[str, str]:
     return match.group("owner"), match.group("repo")
 
 
-def get_current_branch() -> str:
-    # Works for regular and unborn branches.
-    symbolic = run_git_process(["symbolic-ref", "--short", "HEAD"])
-    if symbolic.returncode == 0 and symbolic.stdout.strip():
-        return symbolic.stdout.strip()
-
-    rev_parse = run_git_process(["rev-parse", "--abbrev-ref", "HEAD"])
-    if rev_parse.returncode == 0 and rev_parse.stdout.strip():
-        return rev_parse.stdout.strip()
-
-    return "main"
-
-
 def get_head_commit_hash() -> str | None:
     head = run_git_process(["rev-parse", "--verify", "HEAD"])
     if head.returncode == 0 and head.stdout.strip():
@@ -77,11 +65,12 @@ def get_head_commit_hash() -> str | None:
     return None
 
 
-def make_branch_name(base_branch: str) -> str:
-    safe_base = re.sub(r"[^a-zA-Z0-9._/-]", "-", base_branch).strip("-")
-    safe_base = safe_base or "main"
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    return f"auto/{safe_base}-{stamp}"
+def make_branch_name() -> str:
+    # Fixed-length branch name to avoid nested/stacked prefixes.
+    # Format: auto/b-YYYYMMDDHHMMSS-XXXXXX
+    stamp = datetime.now().strftime("%Y%m%d%H%M%S")
+    nonce = uuid4().hex[:6]
+    return f"auto/b-{stamp}-{nonce}"
 
 
 def main() -> int:
@@ -107,8 +96,7 @@ def main() -> int:
         print("Изменений нет. Новый коммит и ветка не созданы.")
         return 0
 
-    base_branch = get_current_branch()
-    new_branch = make_branch_name(base_branch)
+    new_branch = make_branch_name()
     run_git_command(["checkout", "-b", new_branch])
 
     run_git_command(["add", "-A"])
