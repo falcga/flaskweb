@@ -42,5 +42,10 @@ def promotion_image() -> str:
     return render_template("promotion_image.html", promotions=lines)
 
 
+@app.route("/astronaut_selection")
+def astronaut_selection() -> str:
+    return render_template("astronaut_selection.html")
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=8080)
