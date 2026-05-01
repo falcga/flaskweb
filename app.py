@@ -132,5 +132,21 @@ def list_prof(list_type):
         professions=professions
     )
 
+
+@app.route('/answer')
+@app.route('/auto_answer')
+def auto_answer():
+    form_data = {
+        'title': 'Анкета',
+        'surname': 'Watny',
+        'name': 'Mark',
+        'education': 'выше среднего',
+        'profession': 'штурман марсохода',
+        'sex': 'male',
+        'motivation': 'Всегда мечтал застрять на Марсе!',
+        'ready': True
+    }
+    return render_template('auto_answer.html', **form_data)
+
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8080)
