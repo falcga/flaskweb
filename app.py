@@ -170,5 +170,22 @@ def distribution():
         astronauts=astronauts
     )
 
+
+@app.route('/table/<sex>/<int:age>')
+def table(sex, age):
+    if sex == 'female':
+        wall_color = '#ffb6c1' if age < 21 else '#f4a460'
+    else:
+        wall_color = '#c6d6eb' if age < 21 else '#1e90ff'
+
+    alien_image = 'img/science.png' if age < 21 else 'img/engineering.png'
+
+    return render_template(
+        'table.html',
+        title='Оформление каюты',
+        wall_color=wall_color,
+        alien_image=alien_image
+    )
+
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8080)
