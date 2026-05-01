@@ -1,17 +1,13 @@
-from flask import Flask, render_template
 from flask import Flask, render_template, request
 import os
 app = Flask(__name__)
 
 
 @app.route('/')
-def mission_name():
-    return 'Миссия Колонизация Марса'
-
-
 @app.route('/index')
-def mission_motto():
-    return 'И на Марсе будут яблони цвести!'
+def mission_page():
+    page_title = request.args.get('title', 'Заготовка')
+    return render_template('base.html', title=page_title)
 
 
 @app.route('/promotion')
@@ -78,6 +74,15 @@ def load_photo():
             file.save(path)
             photo = file.filename
     return render_template('load_photo.html', photo=photo)
+
+@app.route('/carousel')
+def carousel():
+    images = [
+        'https://mars.nasa.gov/system/resources/detail_files/25774_PIA23764-320.jpg',
+        'https://mars.nasa.gov/system/resources/detail_files/25043_PIA23707-320.jpg',
+        'https://mars.nasa.gov/system/resources/detail_files/25639_PIA24420-320.jpg'
+    ]
+    return render_template('carousel.html', images=images)
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8080)
