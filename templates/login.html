@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="mt-4" style="max-width: 980px;">
+    <h2 class="d-flex align-items-center gap-3 mb-4">
+        <span class="mission-emblem" aria-hidden="true"></span>
+        Аварийный доступ
+    </h2>
+
+    <form method="post">
+        <div class="mb-4">
+            <label class="form-label fs-4" for="astro_id">Id астронавта</label>
+            <input class="form-control form-control-lg" id="astro_id" name="astro_id" type="text">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fs-4" for="astro_password">Пароль астронавта</label>
+            <input class="form-control form-control-lg" id="astro_password" name="astro_password" type="password">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fs-4" for="captain_id">Id капитана</label>
+            <input class="form-control form-control-lg" id="captain_id" name="captain_id" type="text">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fs-4" for="captain_token">Пароль капитана</label>
+            <input class="form-control form-control-lg" id="captain_token" name="captain_token" type="password">
+        </div>
+
+        <button class="btn btn-primary px-4" type="submit">Доступ</button>
+    </form>
+</section>
+{% endblock %}
