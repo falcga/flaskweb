@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="mt-4">
+    <h2>Список профессий</h2>
+
+    {% if list_type == "ol" %}
+    <ol>
+        {% for profession in professions %}
+        <li>{{ profession }}</li>
+        {% endfor %}
+    </ol>
+    {% elif list_type == "ul" %}
+    <ul>
+        {% for profession in professions %}
+        <li>{{ profession }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-danger">Неверный параметр списка: {{ list_type }}</p>
+    {% endif %}
+</section>
+{% endblock %}
