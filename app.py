@@ -84,5 +84,25 @@ def carousel():
     ]
     return render_template('carousel.html', images=images)
 
+
+@app.route('/training/<prof>')
+def training(prof):
+    normalized_prof = prof.lower()
+    is_engineer = 'инженер' in normalized_prof or 'строитель' in normalized_prof
+
+    if is_engineer:
+        training_title = 'Инженерные тренажеры'
+        training_image = 'img/engineering.png'
+    else:
+        training_title = 'Научные симуляторы'
+        training_image = 'img/science.png'
+
+    return render_template(
+        'training.html',
+        title='Тренировки',
+        training_title=training_title,
+        training_image=training_image
+    )
+
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8080)

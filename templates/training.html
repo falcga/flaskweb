@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="text-center mt-4">
+    <h2 class="mb-3">{{ training_title }}</h2>
+    <img
+        src="{{ url_for('static', filename=training_image) }}"
+        alt="{{ training_title }}"
+        class="img-fluid rounded"
+        style="max-width: 900px;"
+    >
+</section>
+{% endblock %}
