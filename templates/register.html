@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Регистрация нового колониста</h2>
+    <form method="POST" action="/register">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Фамилия</label>
+                <input type="text" class="form-control" name="surname" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Имя</label>
+                <input type="text" class="form-control" name="name" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Возраст</label>
+                <input type="number" class="form-control" name="age" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Должность</label>
+                <input type="text" class="form-control" name="position" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Профессия</label>
+                <input type="text" class="form-control" name="speciality" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Адрес (модуль)</label>
+                <input type="text" class="form-control" name="address" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Пароль</label>
+                <input type="password" class="form-control" name="password" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Подтверждение пароля</label>
+                <input type="password" class="form-control" name="password_confirm" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+    </form>
+    {% if message %}
+    <div class="alert alert-info mt-3">{{ message }}</div>
+    {% endif %}
+</div>
+{% endblock %}
