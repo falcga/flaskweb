@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Журнал работ</h2>
+    {% for job in jobs %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>Работа #{{ job.id }}</strong>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered mb-0">
+                <tr>
+                    <td><strong>Название работы</strong></td>
+                    <td>{{ job.job }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Ответственный</strong></td>
+                    <td>{{ job.leader.surname }} {{ job.leader.name }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Продолжительность</strong></td>
+                    <td>{{ job.work_size }} часов</td>
+                </tr>
+                <tr>
+                    <td><strong>Команда</strong></td>
+                    <td>{{ job.collaborators }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Завершена</strong></td>
+                    <td>{% if job.is_finished %}✅ Да{% else %}❌ Нет{% endif %}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
