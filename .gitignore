@@ -1,0 +1,27 @@
+.cursor/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+git_autopush.py
+
+# Personal notes
+IDEA.md
+
+# Non-essential (not required for assignments)
+ci/
+tests/
+results.md
+*.db

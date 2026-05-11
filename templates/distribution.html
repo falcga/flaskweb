@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="mt-4">
+    <h2 class="text-center mb-3">Размещение по каютам</h2>
+    {% set cabin_label = "Каюта №" %}
+    <div class="mx-auto" style="max-width: 900px;">
+        {% for astronaut in astronauts %}
+        <p class="fs-2 mb-3">
+            {{ astronaut }} - {{ cabin_label }} {{ loop.index }}
+            {% if loop.first %} - капитан корабля{% endif %}
+        </p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

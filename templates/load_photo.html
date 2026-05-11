@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Загрузка фотографии</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container py-4">
+    <h1 class="text-center">Привет, Марс!</h1>
+    <h2 class="text-center mb-4">Загрузите фотографию</h2>
+
+    <form class="mx-auto p-3 border rounded" style="max-width: 700px;" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Выберите фотографию</label>
+            <input class="form-control" type="file" name="photo">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+
+    {% if photo %}
+    <div class="text-center mt-4">
+        <img src="{{ url_for('static', filename='img/' + photo) }}" class="img-fluid rounded">
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

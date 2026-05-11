@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="mt-4">
+    <div class="card shadow-sm border-0" style="max-width: 900px;">
+        <div class="card-body p-4">
+            <h2 class="card-title mb-4">Данные из анкеты</h2>
+            <p class="fs-3 mb-3"><strong>Фамилия:</strong> {{ surname }}</p>
+            <p class="fs-3 mb-3"><strong>Имя:</strong> {{ name }}</p>
+            <p class="fs-3 mb-3"><strong>Образование:</strong> {{ education }}</p>
+            <p class="fs-3 mb-3"><strong>Профессия:</strong> {{ profession }}</p>
+            <p class="fs-3 mb-3"><strong>Пол:</strong> {{ sex }}</p>
+            <p class="fs-3 mb-3"><strong>Мотивация:</strong> {{ motivation }}</p>
+            <p class="fs-3 mb-0"><strong>Готовы остаться на Марсе?</strong> {{ ready }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

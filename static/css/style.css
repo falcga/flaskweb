@@ -1,0 +1,14 @@
+h4 {
+    color: #6c757d;
+    padding-left: 20px;
+}
+
+.mission-emblem {
+    display: inline-block;
+    width: 140px;
+    height: 56px;
+    background-image: url("../img/MARS-2-7.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+}
