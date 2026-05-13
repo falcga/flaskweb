@@ -10,9 +10,29 @@
 <body>
 <header class="border-bottom mb-2">
     <div class="container-fluid py-2 d-flex justify-content-between align-items-center">
-        <h1 class="m-0">Миссия Колонизация Марса</h1>
+        <h1 class="m-0"><a class="text-decoration-none" href="/"></a>Миссия Колонизация Марса</a></h1>
         <span class="fs-2">Mars One</span>
     </div>
+    <nav class="navbar navbar-expand-lg bg-light">
+        <div class="container-fluid">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout">{{ current_user.name }} {{ current_user.surname }}</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/register">Зарегистрироваться</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/login">Войти</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
 </header>
 <main class="container-fluid">
     <h4>И на Марсе будут яблони цвести!</h4>
