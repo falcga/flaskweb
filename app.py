@@ -1,7 +1,23 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
+from flask_login import LoginManager, login_user, login_required, logout_user, current_user
+from db_session import global_init, create_session
+from users import User
+from login_form import LoginForm
+from jobs import Jobs
+from datetime import datetime
 import os
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "yandex_secret_key"
+
+login_manager = LoginManager()
+login_manager.init_app(app)
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    session = create_session()
+    return session.query(User).get(user_id)
 
 
 @app.route('/')
@@ -9,6 +25,54 @@ app = Flask(__name__)
 def mission_page():
     page_title = request.args.get('title', 'Заготовка')
     return render_template('base.html', title=page_title)
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+    if form.validate_on_submit():
+        session = create_session()
+        user = session.query(User).filter(User.email == form.email.data).first()
+        if user and user.check_password(form.password.data):
+            login_user(user, remember=form.remember_me.data)
+            return redirect('/')
+        return render_template('login.html', message="Неправильный логин или пароль", form=form)
+    return render_template('login.html', title='Авторизация', form=form)
+
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect('/')
+
+
+@app.route('/', methods=['GET', 'POST'])
+@login_required
+def add_job():
+    from job_form import JobForm
+    form = JobForm()
+    if form.validate_on_submit():
+        session = create_session()
+        job = Jobs(
+            team_leader=form.team_leader_id.data,
+            job=form.job_title.data,
+            work_size=form.work_size.data,
+            collaborators=form.collaborators.data,
+            start_date=datetime.now(),
+            is_finished=form.is_finished.data
+        )
+        session.add(job)
+        session.commit()
+        return redirect('/')
+    return render_template('add_job.html', title='Добавление работы', form=form)
+
+
+@app.route('/jobs_log')
+def jobs_log():
+    session = create_session()
+    jobs = session.query(Jobs).all()
+    return render_template('jobs_log.html', title='Журнал работ', jobs=jobs)
 
 
 @app.route('/promotion')
@@ -137,11 +201,6 @@ def auto_answer():
     return render_template('auto_answer.html', **form_data)
 
 
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    return render_template('login.html', title='Аварийный доступ')
-
-
 @app.route('/distribution')
 def distribution():
     astronauts = [
@@ -167,4 +226,5 @@ def table(sex, age):
 
 
 if __name__ == '__main__':
+    global_init('mars_explorer.db')
     app.run(host='127.0.0.1', port=8080)
